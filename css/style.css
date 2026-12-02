@@ -6,7 +6,7 @@
   --subfont-color: #fbfbfb;
   --main-color: #081825;
   --sub-color: #5f82ac;
-  --back-color: rgba(255, 255, 255, 0.5);
+  --back-color: rgba(255, 255, 255, 0.2);
   --stn-pg: calc(var(--screen-height) / 10);
   --txt-mg-lrg: calc(var(--screen-height) / 15);
   --txt-mg: calc(var(--screen-height) / 20);
@@ -406,7 +406,7 @@ main {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara2.png");
-  background-size: contain;
+  background-size: 120%;
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -414,23 +414,23 @@ main {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara3.png");
-  background-size: contain;
-  background-position: center;
+  background-size: 120%;
+  background-position: center -200%;
   background-repeat: no-repeat;
 }
 .dic-img4 {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara4.png");
-  background-size: contain;
-  background-position: center;
+  background-size: 150%;
+  background-position: top;
   background-repeat: no-repeat;
 }
 .dic-img5 {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara5.png");
-  background-size: contain;
+  background-size: 110%;
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -438,32 +438,32 @@ main {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara6.png");
-  background-size: contain;
-  background-position: center;
+  background-size: 100%;
+  background-position: top;
   background-repeat: no-repeat;
 }
 .dic-img7 {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara7.png");
-  background-size: contain;
-  background-position: center;
+  background-size: 130%;
+  background-position: center -20%;
   background-repeat: no-repeat;
 }
 .dic-img8 {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara8.png");
-  background-size: contain;
-  background-position: center;
+  background-size: 130%;
+  background-position: center -10%;
   background-repeat: no-repeat;
 }
 .dic-img9 {
   width: 100%;
   height: 100%;
   background-image: url("../images/chara9.png");
-  background-size: contain;
-  background-position: center;
+  background-size: 90%;
+  background-position: center -10%;
   background-repeat: no-repeat;
 }
 .dic-img10 {
