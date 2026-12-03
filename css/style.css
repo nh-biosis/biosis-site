@@ -22,6 +22,7 @@
   --dic-ttl-ls: calc(var(--dic-ttl-fontsize) / 5);
   --dic-txt-fontsize: calc(100cqw / 28);
   --dic-txt-linehight: calc(var(--dic-txt-fontsize) * 2);
+  --dic-br: calc(var(--screen-height) / 50);
   --mtd-ttl-fontsize: calc(100cqw / 15);
   --mtd-ttl-ls: calc(var(--mtd-ttl-fontsize) / 5);
   --mtd-box-ttl-fontsize: calc(100cqw / 15);
@@ -389,9 +390,13 @@ main {
   width: 40%;
   margin: 2%;
   aspect-ratio: 1/1;
-  border-radius: 10px;
+  border-radius: var(--dic-br);
   background-color: var(--back-color);
   border: solid var(--border-size) var(--subfont-color);
+}
+
+.dic-td > div {
+  border-radius: var(--dic-br);
 }
 
 .dic-img1 {
