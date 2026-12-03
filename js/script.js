@@ -365,146 +365,465 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-const tableStn = document.querySelector(".table-stn");
-
-let isDragging = false;
-let startX = 0;
-let startScrollLeft = 0;
-
-// マウスドラッグ
-tableStn.addEventListener("mousedown", (e) => {
-  if (e.button !== 0) return;
-
-  isDragging = true;
-  startX = e.clientX;
-  startScrollLeft = tableStn.scrollLeft;
-});
-
-window.addEventListener("mousemove", (e) => {
-  if (!isDragging) return;
-
-  tableStn.scrollLeft = startScrollLeft - (e.clientX - startX);
-});
-
-window.addEventListener("mouseup", () => {
-  isDragging = false;
-});
-
-// ホイール操作
-tableStn.addEventListener(
-  "wheel",
-  (e) => {
-    const maxScroll = tableStn.scrollWidth - tableStn.clientWidth;
-
-    if (maxScroll <= 0) return;
-
-    // ホイールの縦方向を横方向に変換
-    const delta = e.deltaY !== 0 ? e.deltaY : e.deltaX;
-
-    const canScroll = (delta > 0 && tableStn.scrollLeft < maxScroll) || (delta < 0 && tableStn.scrollLeft > 0);
-
-    if (canScroll) {
-      e.preventDefault();
-      tableStn.scrollLeft += delta;
-    }
-  },
-  { passive: false },
-);
-
-const scrollHint = document.querySelector(".table-scroll-hint");
-
-tableStn.addEventListener(
-  "scroll",
-  () => {
-    scrollHint.classList.toggle("is-hidden", tableStn.scrollLeft > 5);
-  },
-  { passive: true },
-);
+/* ========================================
+   年表データ
+======================================== */
 
 const historyData = [
   {
-    img: "images/chara1.png",
-    txt: "初めてのビオシス\nが観測される",
-    name: "矢印マン",
-    date: "2113",
+    year: "2113",
+    img: "images/history01.png",
+    events: [
+      {
+        date: "2113.2",
+        txt: "南極の某所に謎の飛行物体が飛来。南極観測船『みずほ』が調査に乗り出す。\n飛行物体を回収し船内のラボで解析中、電波をたどり海洋研究開発機構のコンピューターに謎のデータが侵入。\nテロの可能性を考慮し、『みずほ』は任務を延期した。",
+      },
+      {
+        date: "2113.11",
+        txt: "海上自衛隊第1護衛隊の監視の元、『みずほ』が9ヶ月の遅れで帰国。\n持ち帰ったデータ内に生命体らしき個体が検出された。\nその個体はオフラインのコンピュータに捕獲、収容された。",
+      },
+    ],
   },
   {
-    img: "images/chara2.png",
-    txt: "BIosis\nプロトタイプ誕生",
-    name: "Gabuga-6u",
-    date: "2121",
+    year: "2118",
+    img: "images/history02.png",
+    events: [
+      {
+        date: "2118.1",
+        txt: "捕獲した個体の解析が進み、同一存在が様々な電波内に存在していることが確認。\nこの生命体に近い存在は海洋研究開発機構により「ビオシス」と命名される。",
+      },
+      {
+        date: "2118.4",
+        txt: "ビオシスに有害性がないことが確認された。",
+      },
+      {
+        date: "2118.4",
+        txt: "研究が進み、人工的に姿や機能を変更できることが判明。\n民間用のビオシス開発が開始される。",
+      },
+    ],
   },
   {
-    img: "images/chara3.png",
-    txt: "民間用初ビオシス",
-    name: "ミュルモ",
-    date: "2123.02",
+    year: "2121",
+    img: "images/history03.png",
+    events: [
+      {
+        date: "2121.11",
+        txt: "ついに人の手によって初めて作成されたビオシスが誕生。\nその名も「Gabuga-6u」\n後に公募により「ガブちゃん」と命名される。",
+      },
+      {
+        date: "2121.12",
+        txt: "空間中の電波内に生息するビオシスを観察できる\nシステム『HOLOGRAMbiosis』が発売。\n民間でも様々なビオシスが観測・所有できるようになる。",
+      },
+    ],
   },
   {
-    img: "images/chara4.png",
-    txt: "感情表現が分かりやすくなったモデル",
-    name: "ステラ",
-    date: "2123.08",
+    year: "2122",
+    img: "images/history04.png",
+    events: [
+      {
+        date: "2122~",
+        txt: "『HOLOGRAMbiosis』の発売を機に、\n様々な民間用のビオシスが誕生していく。",
+      },
+    ],
   },
   {
-    img: "images/chara5.png",
-    txt: "初の歩行型ビオシス",
-    name: "クルシェル",
-    date: "2124.01",
+    year: "2123",
+    img: "images/history05.png",
+    events: [
+      {
+        date: "2123.2",
+        txt: "民間初のビオシス「ミュルモ」が誕生。\n何を考えているかわからないボーッとした表情が若者に大人気。",
+      },
+    ],
   },
   {
-    img: "images/chara6.png",
-    txt: "流動歩行型ビオシス",
-    name: "ウミタツノコ",
-    date: "2124.06",
+    year: "2126",
+    img: "images/history06.png",
+    events: [
+      {
+        date: "2126",
+        txt: "ここに出来事を入力",
+      },
+    ],
   },
   {
-    img: "images/chara7.png",
-    txt: "児童向けビオシス",
-    name: "ぺたん",
-    date: "2125.04",
+    year: "2127",
+    img: "images/history07.png",
+    events: [
+      {
+        date: "2127",
+        txt: "ここに出来事を入力",
+      },
+    ],
   },
   {
-    img: "images/chara8.png",
-    txt: "ハロウィンに生まれた\n怖かわ系ビオシス",
-    name: "エイリィ",
-    date: "2125.10",
+    year: "XXXX",
+    img: "images/history08.png",
+    events: [
+      {
+        date: "XXXX",
+        txt: "ここに出来事を入力",
+      },
+    ],
   },
   {
-    img: "images/chara9.png",
-    txt: "初の人型ビオシス",
-    name: "ルミィ",
-    date: "2126.05",
+    year: "XXXX",
+    img: "images/history09.png",
+    events: [
+      {
+        date: "XXXX",
+        txt: "ここに出来事を入力",
+      },
+    ],
   },
   {
-    img: "images/chara10.png",
-    txt: "3Dプロトタイプ",
-    name: "メタエモル",
-    date: "2126.11",
-  },
-  {
-    img: "images/chara11.png",
-    txt: "正式版3Dモデル",
-    name: "タソガレサクラ",
-    date: "2127.01",
+    year: "XXXX",
+    img: "images/history10.png",
+    events: [
+      {
+        date: "XXXX",
+        txt: "ここに出来事を入力",
+      },
+    ],
   },
 ];
 
-// 年表を自動生成
-const tableScr = document.querySelector(".table-scr");
+/* ========================================
+   動作設定
+======================================== */
 
-tableScr.innerHTML = historyData
-  .map(
-    (item) => `
-  <div class="table-scr-itm">
-    <div class="table-itm-img">
-      <img src="${item.img}" alt="${item.name}" draggable="false">
+const historySettings = {
+  fadeStrength: 1, // フェードの強さ
+  wheelDelay: 350, // ホイール入力の制限時間(ms)
+  dragSpeed: 1, // マウスドラッグの速度
+  hintThreshold: 5, // 矢印が消えるスクロール量(px)
+  hintReappear: true, // 先頭に戻った際の矢印再表示
+};
+
+/* ========================================
+   年表の初期化
+======================================== */
+
+function initHistory() {
+  const tableScr = document.querySelector(".table-scr");
+  const scrollHint = document.querySelector(".table-scroll-hint");
+
+  if (!tableScr || historyData.length === 0) return;
+
+  /* ----------------------------------------
+     ドット生成
+  ---------------------------------------- */
+
+  const dotsHTML = historyData
+    .map(
+      (_, index) => `
+    <button
+      type="button"
+      class="table-itm-dot"
+      data-index="${index}"
+      aria-label="${index + 1}ページ目"
+    ></button>
+  `,
+    )
+    .join("");
+
+  /* ----------------------------------------
+     年表のHTML生成
+  ---------------------------------------- */
+
+  tableScr.innerHTML = historyData
+    .map(
+      (item) => `
+    <div class="table-scr-itm">
+      <div class="table-itm-card">
+
+        <div class="table-itm-year">
+          ${item.year}
+        </div>
+
+        <div class="table-itm-dots">
+          ${dotsHTML}
+        </div>
+
+        <div class="table-itm-img">
+          <img
+            src="${item.img}"
+            alt="${item.year}"
+            draggable="false"
+          >
+        </div>
+
+        <div class="table-itm-body">
+          ${item.events
+            .map(
+              (event) => `
+            <div class="table-itm-event">
+
+              <div class="table-itm-date">
+                ${event.date}
+              </div>
+
+              <div class="table-itm-txt">
+                ${event.txt.replace(/\n/g, "<br>")}
+              </div>
+
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+
+      </div>
     </div>
-    <div class="table-itm-txt">${item.txt}</div>
-    <div class="table-itm-name">${item.name}</div>
-    <div class="table-itm-line"></div>
-    <div class="table-itm-date">${item.date}</div>
-  </div>
-`,
-  )
-  .join("");
+  `,
+    )
+    .join("");
+
+  /* ----------------------------------------
+     要素取得・変数
+  ---------------------------------------- */
+
+  const historyPages = [...tableScr.querySelectorAll(".table-scr-itm")];
+
+  const historyCards = [...tableScr.querySelectorAll(".table-itm-card")];
+
+  const historyDots = [...tableScr.querySelectorAll(".table-itm-dot")];
+
+  let activePage = 0;
+  let animationFrame = null;
+
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  let wheelLocked = false;
+  let wheelTimer;
+
+  let hasScrolled = false;
+
+  /* ----------------------------------------
+     フェード・ドット・矢印の更新
+  ---------------------------------------- */
+
+  function updateHistory() {
+    const pageWidth = tableScr.clientWidth;
+
+    if (pageWidth === 0) return;
+
+    const position = tableScr.scrollLeft / pageWidth;
+
+    activePage = Math.max(0, Math.min(historyPages.length - 1, Math.round(position)));
+
+    // ページの透明度
+
+    historyCards.forEach((card, index) => {
+      const distance = Math.abs(position - index);
+
+      const opacity = Math.max(0, 1 - distance * historySettings.fadeStrength);
+
+      card.style.opacity = opacity;
+    });
+
+    // ドットの拡大
+
+    historyDots.forEach((dot) => {
+      const isActive = Number(dot.dataset.index) === activePage;
+
+      dot.classList.toggle("is-active", isActive);
+
+      if (isActive) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+
+    // スクロール案内の表示・非表示
+
+    if (scrollHint) {
+      if (tableScr.scrollLeft > historySettings.hintThreshold) {
+        hasScrolled = true;
+      }
+
+      const hideHint = historySettings.hintReappear ? tableScr.scrollLeft > historySettings.hintThreshold : hasScrolled;
+
+      scrollHint.classList.toggle("is-hidden", hideHint);
+    }
+  }
+
+  /* ----------------------------------------
+     スクロールイベント
+  ---------------------------------------- */
+
+  tableScr.addEventListener(
+    "scroll",
+    () => {
+      if (animationFrame !== null) return;
+
+      animationFrame = requestAnimationFrame(() => {
+        updateHistory();
+
+        animationFrame = null;
+      });
+    },
+    { passive: true },
+  );
+
+  /* ----------------------------------------
+     指定ページへの移動
+  ---------------------------------------- */
+
+  function moveHistoryPage(index) {
+    const target = Math.max(0, Math.min(historyPages.length - 1, index));
+
+    tableScr.scrollTo({
+      left: tableScr.clientWidth * target,
+      behavior: "smooth",
+    });
+  }
+
+  /* ----------------------------------------
+     マウスドラッグ開始
+  ---------------------------------------- */
+
+  tableScr.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+
+    // ドット操作を優先
+    if (e.target.closest("button")) return;
+
+    isDragging = true;
+
+    startX = e.clientX;
+    startScrollLeft = tableScr.scrollLeft;
+
+    tableScr.classList.add("is-dragging");
+
+    e.preventDefault();
+  });
+
+  /* ----------------------------------------
+     マウスドラッグ中
+  ---------------------------------------- */
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    const moveX = (e.clientX - startX) * historySettings.dragSpeed;
+
+    tableScr.scrollLeft = startScrollLeft - moveX;
+  });
+
+  /* ----------------------------------------
+     マウスドラッグ終了・中央吸着
+  ---------------------------------------- */
+
+  function endHistoryDrag() {
+    if (!isDragging) return;
+
+    isDragging = false;
+
+    const nearestPage = Math.round(tableScr.scrollLeft / tableScr.clientWidth);
+
+    tableScr.classList.remove("is-dragging");
+
+    moveHistoryPage(nearestPage);
+  }
+
+  window.addEventListener("mouseup", endHistoryDrag);
+  window.addEventListener("blur", endHistoryDrag);
+
+  /* ----------------------------------------
+     マウスホイール操作
+  ---------------------------------------- */
+
+  tableScr.addEventListener(
+    "wheel",
+    (e) => {
+      // Ctrl＋ホイールによる拡大縮小を妨げない
+      if (e.ctrlKey) return;
+
+      // ホイールの方向を取得
+
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+
+      if (delta === 0) return;
+
+      // 連続入力の制限
+
+      if (wheelLocked) {
+        e.preventDefault();
+
+        clearTimeout(wheelTimer);
+
+        wheelTimer = setTimeout(() => {
+          wheelLocked = false;
+        }, historySettings.wheelDelay);
+
+        return;
+      }
+
+      // 次のページを取得
+
+      const direction = delta > 0 ? 1 : -1;
+
+      const nextPage = activePage + direction;
+
+      // 年表の端では通常のスクロールに戻す
+
+      if (nextPage < 0 || nextPage >= historyPages.length) {
+        return;
+      }
+
+      e.preventDefault();
+
+      wheelLocked = true;
+
+      moveHistoryPage(nextPage);
+
+      wheelTimer = setTimeout(() => {
+        wheelLocked = false;
+      }, historySettings.wheelDelay);
+    },
+    { passive: false },
+  );
+
+  /* ----------------------------------------
+     ドットによるページ移動
+  ---------------------------------------- */
+
+  historyDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      moveHistoryPage(Number(dot.dataset.index));
+    });
+  });
+
+  /* ----------------------------------------
+     画面サイズ変更時
+  ---------------------------------------- */
+
+  window.addEventListener("resize", () => {
+    tableScr.scrollTo({
+      left: tableScr.clientWidth * activePage,
+      behavior: "instant",
+    });
+
+    updateHistory();
+  });
+
+  /* ----------------------------------------
+     初期表示
+  ---------------------------------------- */
+
+  updateHistory();
+}
+
+/* ========================================
+   HTML読み込み完了後に実行
+======================================== */
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initHistory);
+} else {
+  initHistory();
+}

@@ -33,9 +33,9 @@
   --table-txt-fontsize: calc(100cqw / 28);
   --table-txt-linehight: calc(var(--table-txt-fontsize) * 2);
   --table-box-ttl-fontsize: calc(100cqw / 20);
-  --table-box-txt-fontsize: calc(100cqw / 30);
+  --table-box-txt-fontsize: calc(100cqw / 40);
   --table-box-txt-linehight: calc(var(--table-box-txt-fontsize) * 2);
-  --table-box-date-fontsize: calc(100cqw / 25);
+  --table-box-date-fontsize: calc(100cqw / 40);
   --table-box-date-spacesize: calc(100cqw / 80);
   --ftr-ttl-fontsize: calc(100cqw / 15);
   --ftr-ttl-ls: calc(var(--ftr-ttl-fontsize) / 5);
@@ -60,7 +60,7 @@
   --itd-hight: calc(var(--screen-height) * 1.2);
   --mtd-hight: calc(var(--screen-height) * 1.7);
   --dic-hight: auto;
-  --table-hight: calc(var(--screen-height) * 1.2);
+  --table-hight: calc(var(--screen-height) * 1.5);
   --footer-hight: var(--screen-height);
 }
 
@@ -524,151 +524,228 @@ main {
   margin-bottom: var(--txt-mg);
 }
 
-.table-wrap {
+.table-stn {
   position: relative;
   width: 100%;
-  height: 70%;
+  height: 100%;
 
-  /* cqwの基準を維持 */
+  min-height: 70%;
+  max-height: 70%;
+
+  flex-shrink: 0;
+
   container-type: inline-size;
 }
 
-.table-stn {
+.table-scr {
   width: 100%;
   height: 100%;
+
+  display: flex;
+  align-items: center;
 
   overflow-x: auto;
   overflow-y: hidden;
 
+  /* ページの中央に吸着 */
+  scroll-snap-type: x mandatory;
+
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+
   cursor: grab;
+  user-select: none;
 }
 
-.table-stn::-webkit-scrollbar {
+.table-scr::-webkit-scrollbar {
   display: none;
 }
 
-.table-stn:active {
+/* ドラッグ中は吸着を一時解除 */
+.table-scr.is-dragging {
+  scroll-snap-type: none;
   cursor: grabbing;
 }
 
-/* 横長の年表全体 */
-.table-scr {
-  height: 90%;
-  width: max-content;
-  min-width: 100%;
-
-  display: flex;
-  position: relative;
-  align-items: center;
-}
-
-/* 年表を貫く横線 */
-.table-scr::before {
-  content: "";
-  position: absolute;
-
-  left: 0;
-  bottom: 12%;
-
-  width: 100%;
-  height: var(--table-border-bottom);
-
-  background-color: var(--subfont-color);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* それぞれの区画 */
 .table-scr-itm {
-  width: 75cqw;
+  width: 100%;
   height: 100%;
 
   flex-shrink: 0;
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  box-sizing: border-box;
-  z-index: 1;
-}
-
-/* キャラクター画像 */
-.table-itm-img {
-  width: 75%;
-  height: 48%;
 
   display: flex;
   justify-content: center;
   align-items: center;
+
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* 実際に表示するカード */
+.table-itm-card {
+  width: 82%;
+  height: 92%;
+
+  padding: 6% 7%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  border: solid var(--border-size) var(--back-color);
+  border-radius: 3cqw;
+
+  background-color: rgba(255, 255, 255, 0.15);
+
+  /* フェードの初期値 */
+  opacity: 0;
+
+  overflow: hidden;
+}
+
+/* JSが動く前の初期表示 */
+.table-scr-itm:first-child .table-itm-card {
+  opacity: 1;
+}
+
+/* 大きな年代表示 */
+.table-itm-year {
+  width: 100%;
+  height: 15%;
+
+  display: flex;
+  align-items: center;
+
+  font-size: 17cqw;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.03em;
+
+  flex-shrink: 0;
+}
+
+/* ドットの配置領域 */
+.table-itm-dots {
+  width: 100%;
+  height: 5%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+/* ドットのクリック領域 */
+.table-itm-dot {
+  width: 5%;
+  aspect-ratio: 1 / 1;
+
+  padding: 0;
+  border: none;
+  background: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+/* ドット本体 */
+.table-itm-dot::before {
+  content: "";
+
+  width: 35%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+  background-color: var(--subfont-color);
+
+  transition: transform 0.3s ease;
+}
+
+/* 表示中のページ */
+.table-itm-dot.is-active::before {
+  transform: scale(2);
+}
+
+.table-itm-img {
+  width: 100%;
+  height: 29%;
+
+  margin-top: 3%;
+  margin-bottom: 5%;
+
+  border-radius: 2cqw;
+  overflow: hidden;
+
+  flex-shrink: 0;
 }
 
 .table-itm-img img {
+  display: block;
+
   width: 100%;
   height: 100%;
-  object-fit: contain;
+
+  object-fit: cover;
 
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* 説明 */
-.table-itm-txt {
-  width: 90%;
-  height: 13%;
-
-  text-align: center;
-  font-size: var(--table-box-txt-fontsize);
-  line-height: var(--table-box-txt-linehight);
-  white-space: normal;
-  white-space: pre-line;
-}
-
-/* キャラクター名 */
-.table-itm-name {
-  width: 90%;
-  height: 10%;
-
-  text-align: center;
-  font-size: var(--table-box-ttl-fontsize);
-  white-space: normal;
-}
-
-/* 年表の縦線 */
-.table-itm-line {
-  position: absolute;
-
-  left: 50%;
-  bottom: 12%;
-
-  width: var(--table-border);
-  height: 12%;
-
-  background-color: var(--subfont-color);
-  transform: translateX(-50%);
-}
-
-/* 年代 */
-.table-itm-date {
-  position: absolute;
-
-  bottom: 0;
-  left: 0;
-
+/* 本文全体 */
+.table-itm-body {
   width: 100%;
-  height: 9%;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  flex: 1;
+  min-height: 0;
+
+  overflow: visible;
+}
+
+/* 出来事ごとの区画 */
+.table-itm-event {
+  width: 100%;
+  margin-bottom: 8%;
+}
+
+/* 小さな年代ラベル */
+.table-itm-date {
+  display: inline-block;
+
+  padding: 0.5% 3%;
+  margin-bottom: 3%;
+
+  border: solid var(--border-size) var(--subfont-color);
+  border-radius: 100vw;
 
   font-size: var(--table-box-date-fontsize);
-  letter-spacing: var(--table-box-date-spacesize);
+  line-height: 1.3;
+}
+
+.table-itm-txt {
+  width: 100%;
+
+  font-size:var(--table-box-txt-fontsize);
+  line-height:var(--table-box-txt-linehight);
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.table-itm-event {
+  width: 100%;
+  margin-bottom: 5%;
+}
+
+.table-itm-event:last-child {
+  margin-bottom: 0;
 }
 
 .table-scroll-hint {
