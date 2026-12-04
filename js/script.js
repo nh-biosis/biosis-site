@@ -417,11 +417,10 @@ const historyData = [
     ],
   },
   {
-    year: "2122",
+    year: "2122~",
     img: "images/history04.png",
     events: [
       {
-        date: "2122~",
         txt: "『HOLOGRAMbiosis』の発売を機に、\n様々な民間用のビオシスが誕生していく。",
       },
     ],
@@ -434,55 +433,71 @@ const historyData = [
         date: "2123.2",
         txt: "民間初のビオシス「ミュルモ」が誕生。\n何を考えているかわからないボーッとした表情が若者に大人気。",
       },
+      {
+        date: "2123.8",
+        txt: "感情表現をわかりやすくしたモデル\n「ステラ」(学名：Clionce Geminastella)が誕生。\n光の色の変化で感情がわかりやすく話題に。",
+      },
+    ],
+  },
+  {
+    year: "2124",
+    img: "images/history06.png",
+    events: [
+      {
+        date: "2124.1",
+        txt: "従来の漂うタイプのビオシスとは異なる初の歩行型ビオシス「クルシェル」が誕生。\n小さい体で歩いている姿が愛おしいと話題になった。",
+      },
+      {
+        date: "2124.6",
+        txt: "流動歩行型ビオシス「ウミタツノコ」が誕生。ゆったりした動きが落ち着くとシニア層を中心に大人気に。",
+      },
+    ],
+  },
+  {
+    year: "2125",
+    img: "images/history07.png",
+    events: [
+      {
+        date: "2125.4",
+        txt: "児童向けにモニタリング、学習補助機能を搭載したビオシス「ペタン」が誕生。可愛らしい見た目で大人にも大人気に。",
+      },
+      {
+        date: "2125.10",
+        txt: "初の人型ビオシス「ルミィ」が誕生。可愛らしさと親近感でこどもを中心に人気に。",
+      },
     ],
   },
   {
     year: "2126",
-    img: "images/history06.png",
+    img: "images/history08.png",
     events: [
       {
-        date: "2126",
-        txt: "ここに出来事を入力",
+        date: "2126.5",
+        txt: "初の人型ビオシス「ルミィ」が誕生。可愛らしさと親近感でこどもを中心に人気に。",
+      },
+      {
+        date: "2126.11",
+        txt: "3Dに進化したビオシスを開発開始。3Dプロトタイプ「メタエモル」が開発された。",
       },
     ],
   },
   {
     year: "2127",
-    img: "images/history07.png",
-    events: [
-      {
-        date: "2127",
-        txt: "ここに出来事を入力",
-      },
-    ],
-  },
-  {
-    year: "XXXX",
-    img: "images/history08.png",
-    events: [
-      {
-        date: "XXXX",
-        txt: "ここに出来事を入力",
-      },
-    ],
-  },
-  {
-    year: "XXXX",
     img: "images/history09.png",
     events: [
       {
-        date: "XXXX",
-        txt: "ここに出来事を入力",
+        date: "2127.1",
+        txt: "正式版3Dモデル「タソガレザクラ」が誕生。誕生してからの認知度拡大がものすごく「HOLOGRAMbiosis」の世間への認知度を著しくあげた。",
       },
     ],
   },
   {
-    year: "XXXX",
+    year: "Now",
     img: "images/history10.png",
     events: [
       {
-        date: "XXXX",
-        txt: "ここに出来事を入力",
+        date: "2127.1",
+        txt: "開発記念展示『HOLOGRAM bisis』開催。\n今までの軌跡や開発されたビオシスの展示を行う。",
       },
     ],
   },
@@ -559,9 +574,7 @@ function initHistory() {
               (event) => `
             <div class="table-itm-event">
 
-              <div class="table-itm-date">
-                ${event.date}
-              </div>
+              ${event.date ? `<div class="table-itm-date"> ${event.date}</div>` : ""}
 
               <div class="table-itm-txt">
                 ${event.txt.replace(/\n/g, "<br>")}
