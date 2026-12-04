@@ -737,56 +737,60 @@ function initHistory() {
      マウスホイール操作
   ---------------------------------------- */
 
-  tableScr.addEventListener(
-    "wheel",
-    (e) => {
-      // Ctrl＋ホイールによる拡大縮小を妨げない
-      if (e.ctrlKey) return;
+  // tableScr.addEventListener(
+  //   "wheel",
+  //   (e) => {
+  //     // Ctrl＋ホイールによる拡大縮小を妨げない
+  //     if (e.ctrlKey) return;
 
-      // ホイールの方向を取得
+  //     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+  //       return;
+  //     }
 
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  //     // ホイールの方向を取得
 
-      if (delta === 0) return;
+  //     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
 
-      // 連続入力の制限
+  //     if (delta === 0) return;
 
-      if (wheelLocked) {
-        e.preventDefault();
+  //     // 連続入力の制限
 
-        clearTimeout(wheelTimer);
+  //     if (wheelLocked) {
+  //       e.preventDefault();
 
-        wheelTimer = setTimeout(() => {
-          wheelLocked = false;
-        }, historySettings.wheelDelay);
+  //       clearTimeout(wheelTimer);
 
-        return;
-      }
+  //       wheelTimer = setTimeout(() => {
+  //         wheelLocked = false;
+  //       }, historySettings.wheelDelay);
 
-      // 次のページを取得
+  //       return;
+  //     }
 
-      const direction = delta > 0 ? 1 : -1;
+  //     // 次のページを取得
 
-      const nextPage = activePage + direction;
+  //     const direction = delta > 0 ? 1 : -1;
 
-      // 年表の端では通常のスクロールに戻す
+  //     const nextPage = activePage + direction;
 
-      if (nextPage < 0 || nextPage >= historyPages.length) {
-        return;
-      }
+  //     // 年表の端では通常のスクロールに戻す
 
-      e.preventDefault();
+  //     if (nextPage < 0 || nextPage >= historyPages.length) {
+  //       return;
+  //     }
 
-      wheelLocked = true;
+  //     e.preventDefault();
 
-      moveHistoryPage(nextPage);
+  //     wheelLocked = true;
 
-      wheelTimer = setTimeout(() => {
-        wheelLocked = false;
-      }, historySettings.wheelDelay);
-    },
-    { passive: false },
-  );
+  //     moveHistoryPage(nextPage);
+
+  //     wheelTimer = setTimeout(() => {
+  //       wheelLocked = false;
+  //     }, historySettings.wheelDelay);
+  //   },
+  //   { passive: false },
+  // );
 
   /* ----------------------------------------
      ドットによるページ移動
