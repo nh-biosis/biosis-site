@@ -6,6 +6,20 @@
     <title>biosisLP</title>
     <script>
       document.documentElement.style.setProperty("--screen-height", `${window.innerHeight}px`);
+      function preloadImages(path, count, digits = 2, ext = "png") {
+        for (let i = 1; i <= count; i++) {
+          new Image().src = `${path}${String(i).padStart(digits, "0")}.${ext}`;
+        }
+      }
+
+      // 連番画像
+      preloadImages("images/chara", 11);
+      preloadImages("images/history", 10);
+
+      // 単発画像
+      ["images/feeding.png", "images/play.png", "images/main-logo.png", "images/white-logo.png", "images/x-twitter-brands.png", "image/qrcord.svg"].forEach((src) => {
+        new Image().src = src;
+      });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -136,7 +150,7 @@
               </div>
             </div>
             <div id="table">
-              <div class="table-ttl">&nbsp;<span>HISTOR</span>Y&nbsp;</div>
+              <div class="table-ttl">&nbsp;<span>BIOSIS&nbsp;HISTOR</span>Y&nbsp;</div>
               <div class="table-txt">
                 ビオシスの原点となるプロトタイプの誕生。<br />
                 技術とともに変化してきた、その軌跡を辿ります。
